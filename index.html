@@ -1,9 +1,21 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="FALLENZZ ANGELZZ - Music, art and digital universe.">
+  <title>FALLENZZ ANGELZZ®</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
 <div class="site">
 
   <header class="header">
     <a class="brand" href="#home">FALLENZZ ANGELZZ®</a>
-    <button id="menuToggle">☰</button>
+    <button id="menuToggle" aria-label="Ouvrir le menu">☰</button>
     <nav id="navigation">
       <a href="#home">ACCUEIL</a>
       <a href="#liquida">LIQUIDA</a>
@@ -18,6 +30,7 @@
   </header>
 
   <main>
+
     <section id="home" class="hero">
       <p class="eyebrow">INDEPENDENT ARTIST // DIGITAL UNIVERSE</p>
       <h1 class="glitch" data-text="FALLENZZ ANGELZZ">
@@ -25,22 +38,32 @@
       </h1>
       <p>WELCOME TO MY WORLD.</p>
       <a class="main-button" href="#music">EXPLORE THE UNIVERSE ↘</a>
-      <div class="hero-bottom">MUSIC / ART / EXPERIMENTS / ARCHIVES</div>
+      <div class="hero-bottom">
+        MUSIC / ART / EXPERIMENTS / ARCHIVES
+      </div>
     </section>
 
     <section id="liquida" class="section">
       <p class="eyebrow">CREATURE DATABASE // 001</p>
       <h2>LIQUIDA</h2>
+
       <div class="creature-layout">
-        <img src="liquida.jpg" alt="Liquida">
+        <img src="liquida.jpg" alt="Liquida, araignée de liquide noir">
+
         <div>
           <h3>THE BLACK LIQUID</h3>
           <p>Liquida est une araignée faite de liquide noir brillant.</p>
           <p>Autrefois constituée d'eau, elle a changé de nature. Elle est la sœur de Vitra.</p>
           <p>Sur ordre de Pride, Liquida a brûlé Vitra. Elle regrette cet acte, mais pense que sa sœur a disparu.</p>
           <p class="classified">STATUS: ALIVE // ARCHIVE OPEN</p>
-          <button class="reveal" data-target="liquida-secret">ACCESS SECRET FILE</button>
-          <p id="liquida-secret" class="hidden">LIQUIDA DOES NOT KNOW THE WHOLE STORY.</p>
+
+          <button class="reveal" data-target="liquida-secret">
+            ACCESS SECRET FILE
+          </button>
+
+          <p id="liquida-secret" class="hidden">
+            LIQUIDA DOES NOT KNOW THE WHOLE STORY.
+          </p>
         </div>
       </div>
     </section>
@@ -48,8 +71,10 @@
     <section id="vitra" class="section">
       <p class="eyebrow">CREATURE DATABASE // 002</p>
       <h2>VITRA</h2>
+
       <div class="creature-layout">
-        <img src="vitra.jpg" alt="Vitra">
+        <img src="vitra.jpg" alt="Vitra, araignée de fragments de verre">
+
         <div>
           <h3>THE GLASS SPIDER</h3>
           <p>Vitra est une araignée composée de fragments de verre.</p>
@@ -57,8 +82,14 @@
           <p>Elle peut séparer ses fragments et reconstruire son corps sous différentes formes.</p>
           <p>Elle pense que Liquida l'a abandonnée.</p>
           <p class="classified">STATUS: REASSEMBLING</p>
-          <button class="reveal" data-target="vitra-secret">ACCESS SECRET FILE</button>
-          <p id="vitra-secret" class="hidden">FRAGMENTS ARE NOT THE END.</p>
+
+          <button class="reveal" data-target="vitra-secret">
+            ACCESS SECRET FILE
+          </button>
+
+          <p id="vitra-secret" class="hidden">
+            FRAGMENTS ARE NOT THE END.
+          </p>
         </div>
       </div>
     </section>
@@ -67,11 +98,13 @@
       <p class="eyebrow">SOUND DATABASE</p>
       <h2>MUSIQUE</h2>
       <p>Une collection de sons, d'expérimentations et de projets musicaux.</p>
+
       <div class="music-card">
         <span>01 / FALLENCORE</span>
         <h3>MY MUSICAL UNIVERSE</h3>
         <p>EMO RAP / LOFI / ROCK / DIGITAL / EXPERIMENTAL</p>
       </div>
+
       <p class="small">Les morceaux seront ajoutés ici progressivement.</p>
     </section>
 
@@ -79,6 +112,7 @@
       <p class="eyebrow">FREE DIGITAL CONTENT</p>
       <h2>ARCHIVES</h2>
       <p>Des créations gratuites à découvrir et à récupérer.</p>
+
       <div class="archive-grid">
         <div class="archive-card">WALLPAPERS <span>SOON</span></div>
         <div class="archive-card">STICKERS <span>SOON</span></div>
@@ -90,9 +124,11 @@
       <p class="eyebrow">CONTACT / CREATIVE PROJECTS</p>
       <h2>COLLAB</h2>
       <p>Une idée de collaboration ? Présente ton projet.</p>
+
       <form class="site-form" id="collab-form">
         <label>PSEUDO</label>
         <input name="pseudo" required placeholder="Ton pseudo">
+
         <label>TYPE DE COLLABORATION</label>
         <select name="type">
           <option>Musique</option>
@@ -100,8 +136,10 @@
           <option>Projet artistique</option>
           <option>Autre</option>
         </select>
+
         <label>MESSAGE</label>
         <textarea name="message" required placeholder="Présente ton idée..."></textarea>
+
         <button type="submit">ENVOYER</button>
         <p class="form-result"></p>
       </form>
@@ -111,9 +149,11 @@
       <p class="eyebrow">COMMUNITY DATABASE</p>
       <h2>RÉFÉRENCES</h2>
       <p>Tu souhaites proposer ton pseudo pour une référence dans un futur projet ?</p>
+
       <form class="site-form" id="reference-form">
         <label>PSEUDO</label>
         <input name="pseudo" required placeholder="Ton pseudo">
+
         <label>OÙ SOUHAITES-TU APPARAÎTRE ?</label>
         <select name="type">
           <option>Une musique</option>
@@ -121,8 +161,10 @@
           <option>Un visuel</option>
           <option>Un autre projet</option>
         </select>
+
         <label>TON IDÉE</label>
         <textarea name="message" required placeholder="Ton idée..."></textarea>
+
         <button type="submit">SOUMETTRE</button>
         <p class="form-result"></p>
       </form>
@@ -132,33 +174,47 @@
       <p class="eyebrow">WHO IS BEHIND THE PROJECT?</p>
       <h2>À PROPOS</h2>
       <h3>THE CREATOR.</h3>
+
       <p>Je suis le créateur de FALLENZZ ANGELZZ, un projet artistique qui mélange musique, univers imaginaires et expérimentations visuelles.</p>
       <p>Je développe mon propre univers musical, entre emo rap, lofi, rock, nostalgie et sonorités numériques.</p>
       <p>Je crée également mes propres personnages et histoires, notamment Vitra et Liquida.</p>
+
       <p class="signature">FALLENZZ</p>
     </section>
 
     <section id="terminal" class="section">
       <p class="eyebrow">RESTRICTED ACCESS // 404</p>
       <h2>FALLEN TERMINAL</h2>
+
       <div class="terminal">
-        <div class="terminal-head">FALLEN_OS.exe <span>ENCRYPTED</span></div>
+        <div class="terminal-head">
+          FALLEN_OS.exe <span>ENCRYPTED</span>
+        </div>
+
         <div id="screen">
           <p>SYSTEM INITIALIZED.</p>
           <p>WELCOME, UNKNOWN USER.</p>
           <p>TYPE help TO CONTINUE.</p>
         </div>
+
         <form id="terminal-form">
           <label>GUEST@FALLENZZ:~$</label>
           <input id="command" autocomplete="off" placeholder="Enter command...">
-          <button>↵</button>
+          <button type="submit">↵</button>
         </form>
       </div>
     </section>
+
   </main>
 
   <footer>
     FALLENZZ ANGELZZ®<br>
     ART / MUSIC / DIGITAL UNIVERSE
   </footer>
+
 </div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
