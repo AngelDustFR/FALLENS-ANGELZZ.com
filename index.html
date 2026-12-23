@@ -4,28 +4,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#030303">
-  <meta name="description" content="FALLENZZ ANGELZZ : univers artistique indépendant et création musicale FALLENCORE.">
-  <title>FALLENZZ ANGELZZ® // SYSTEM FAILURE</title>
-
+  <title>FALLENZZ ANGELZZ®</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="system-corrupted">
 
-  <!-- SYSTEM EFFECTS -->
-  <div class="noise"></div>
+  <!-- GLITCH OVERLAYS -->
   <div class="scanlines"></div>
-  <div class="screen-glitch"></div>
+  <div class="noise-overlay"></div>
+  <div class="screen-corruption"></div>
+  <div class="glitch-flash"></div>
+
+  <div class="system-warning">
+    <span>WARNING // SIGNAL UNSTABLE</span>
+    <span>ERROR 0xFA-404</span>
+  </div>
 
   <header class="header">
-    <a href="#home" class="brand">FALLENZZ ANGELZZ®</a>
+    <a href="#home" class="brand glitch" data-text="FALLENZZ ANGELZZ®">
+      FALLENZZ ANGELZZ®
+    </a>
 
-    <button id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+    <button id="menuToggle">☰</button>
 
     <nav id="navigation">
-      <a href="#home">HOME</a>
-      <a href="#about">IDENTITÉ</a>
+      <a href="#home">ACCUEIL</a>
+      <a href="#identity">IDENTITÉ</a>
       <a href="#fallencore">FALLENCORE</a>
       <a href="#music">MUSIQUE</a>
       <a href="#liquida">LIQUIDA</a>
@@ -37,116 +42,60 @@
 
   <main>
 
-    <!-- 00 / HOME -->
-    <section class="hero" id="home">
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <p class="eyebrow glitch-text">SYSTEM BOOT // UNKNOWN ARTIST</p>
 
-      <p class="eyebrow">INDEPENDENT ARTIST // DIGITAL UNIVERSE</p>
+        <h1 class="glitch mega-glitch" data-text="FALLENZZ ANGELZZ">
+          FALLENZZ ANGELZZ
+        </h1>
 
-      <h1 class="glitch" data-text="FALLENZZ ANGELZZ">
-        FALLENZZ ANGELZZ
-      </h1>
+        <p class="hero-subtitle glitch-text">
+          ONE STYLE. ALL STYLES. NO LIMITS.
+        </p>
 
-      <div class="hero-info">
-        <p>WELCOME TO MY WORLD.</p>
-        <p>REALITY IS NOT STABLE.</p>
-        <p class="error-text">SIGNAL INTERRUPTED_</p>
+        <a href="#fallencore" class="main-button glitch-button">
+          ENTER THE UNIVERSE
+        </a>
       </div>
 
-      <a href="#about" class="main-button">
-        ENTER THE SYSTEM ↓
-      </a>
+      <div class="hero-glitch-block"></div>
+      <div class="hero-noise"></div>
 
-      <div class="hero-footer">
-        <span>STATUS : ONLINE</span>
-        <span>ERROR 0x0042</span>
-        <span>UNKNOWN SIGNAL</span>
-      </div>
-
-      <div class="system-message">
-        <span>WARNING</span>
-        <p>UNAUTHORIZED REALITY DETECTED</p>
-      </div>
-
+      <div class="floating-error error-one">ERROR_404</div>
+      <div class="floating-error error-two">SIGNAL LOST</div>
+      <div class="floating-error error-three">0x000FA</div>
     </section>
 
-    <!-- 01 / ABOUT -->
-    <section class="section" id="about">
-
+    <!-- IDENTITY -->
+    <section id="identity" class="section">
       <p class="section-number">01 / IDENTITY</p>
-      <h2 data-text="IDENTITÉ">IDENTITÉ</h2>
 
-      <div class="about-box">
+      <h2 class="glitch" data-text="IDENTITÉ">IDENTITÉ</h2>
 
-        <span class="status">CREATOR DETECTED</span>
-
-        <h3>FALLENZZ ANGELZZ</h3>
-
-        <p>
-          FALLENZZ ANGELZZ est un projet artistique indépendant
-          qui rassemble musique, créations visuelles et univers imaginaires.
-        </p>
-
-        <p>
-          C'est un espace d'expérimentation où les sons,
-          les images et les idées peuvent prendre des formes différentes.
-        </p>
-
-        <p>
-          Au centre du projet se trouve une identité musicale originale :
-          le FALLENCORE.
-        </p>
-
-        <div class="data">
-          <span>PROJECT : FALLENZZ ANGELZZ</span>
-          <span>IDENTITY : EXPERIMENTAL</span>
-          <span>UNIVERSE : UNKNOWN</span>
-        </div>
-
+      <div class="about-box glitch-box">
+        <p>ARTIST : FALLENZZ ANGELZZ</p>
+        <p>IDENTITY : EXPERIMENTAL</p>
+        <p>UNIVERSE : UNKNOWN</p>
       </div>
-
     </section>
 
-    <!-- 02 / FALLENCORE -->
-    <section class="section fallencore-section" id="fallencore">
+    <!-- FALLENCORE -->
+    <section id="fallencore" class="section fallencore-section">
+      <p class="section-number">02 / SOUND IDENTITY</p>
 
-      <p class="section-number">02 / ORIGINAL MUSIC GENRE</p>
+      <h2 class="glitch" data-text="FALLENCORE">FALLENCORE</h2>
 
-      <h2 class="fallencore-title glitch" data-text="FALLENCORE">
-        FALLENCORE
-      </h2>
-
-      <div class="fallencore-box">
-
-        <span class="status">ORIGINAL GENRE / CREATED BY THE ARTIST</span>
-
-        <h3>ONE STYLE. ALL STYLES.</h3>
-
-        <p>
-          Le FALLENCORE est un style musical que j'ai créé.
-          Il rassemble potentiellement tous les genres musicaux
-          dans une seule identité.
+      <div class="fallencore-box glitch-box">
+        <p class="fallencore-intro">
+          NO FIXED GENRE. NO RULES.
         </p>
 
         <p>
-          Un morceau n'est jamais obligé de suivre une seule direction.
-          Il peut passer brutalement du lofi au rock,
-          de l'emo rap à l'emo rage, du calme à une explosion sonore.
-        </p>
-
-        <p>
-          La voix fait aussi partie de l'expérimentation :
-          alternance entre voix naturelle et autotune,
-          changements de voix, voix transformées ou déformées.
-        </p>
-
-        <p>
-          Les styles, les ambiances, les rythmes et les voix
-          peuvent changer sans prévenir, parfois au milieu d'un même morceau.
-        </p>
-
-        <p>
-          Le FALLENCORE ne cherche pas à respecter les frontières
-          entre les genres. Il les mélange, les casse et les transforme.
+          Le FALLENCORE est une identité musicale qui peut
+          rassembler tous les genres dans un même morceau.
+          Les styles peuvent changer brutalement, sans prévenir.
         </p>
 
         <div class="fallencore-tags">
@@ -154,271 +103,179 @@
           <span>ROCK</span>
           <span>EMO RAP</span>
           <span>EMO RAGE</span>
-          <span>AUTOTUNE</span>
-          <span>VOIX NATURELLE</span>
-          <span>VOICE SWITCH</span>
           <span>EXPERIMENTAL</span>
+          <span>ALL STYLES</span>
         </div>
 
-        <p class="fallencore-ending">
-          NO RULES. NO FIXED GENRE. NO LIMITS._
+        <p>
+          Les changements concernent aussi les voix :
+          naturel, autotune, voix transformées ou changements
+          de sonorité au milieu d'un morceau.
         </p>
 
-      </div>
+        <p>
+          Glitchs, bugs sonores, ruptures brutales et
+          changements d'ambiance font partie de l'expérience.
+        </p>
 
+        <h3 class="glitch" data-text="ONE STYLE. ALL STYLES.">
+          ONE STYLE. ALL STYLES.
+        </h3>
+      </div>
     </section>
 
-    <!-- 03 / MUSIC -->
-    <section class="section" id="music">
+    <!-- MUSIC -->
+    <section id="music" class="section">
+      <p class="section-number">03 / DISCOGRAPHY</p>
 
-      <p class="section-number">03 / AUDIO DATABASE</p>
-      <h2 data-text="MUSIQUE">MUSIQUE</h2>
+      <h2 class="glitch" data-text="MUSIQUE">MUSIQUE</h2>
 
-      <p class="intro">
-        Les projets musicaux de FALLENZZ ANGELZZ.
-        Des expérimentations sonores, des identités différentes
-        et des univers qui évoluent.
+      <p class="section-description">
+        MUSIC ARCHIVE / RELEASES / EXPERIMENTS
       </p>
 
       <div class="music-grid">
+        <div class="music-card glitch-box">
+          <span>01</span>
+          <h3>UNKNOWN TRACK</h3>
+          <p>STATUS : UNRELEASED</p>
+        </div>
 
-        <article class="music-card">
-          <span class="card-number">PROJECT_001</span>
-          <h3>FALLENCORE</h3>
-          <p>Une identité musicale sans frontières fixes.</p>
-          <span class="status">MAIN STYLE</span>
-        </article>
+        <div class="music-card glitch-box">
+          <span>02</span>
+          <h3>UNKNOWN TRACK</h3>
+          <p>STATUS : UNRELEASED</p>
+        </div>
 
-        <article class="music-card">
-          <span class="card-number">PROJECT_002</span>
-          <h3>THE END</h3>
-          <p>Un projet musical personnel.</p>
-          <span class="status">PROJECT</span>
-        </article>
-
-        <article class="music-card">
-          <span class="card-number">PROJECT_003</span>
-          <h3>UNKNOWN</h3>
-          <p>De nouvelles expérimentations en préparation.</p>
-          <span class="status">UNKNOWN</span>
-        </article>
-
+        <div class="music-card glitch-box">
+          <span>03</span>
+          <h3>UNKNOWN TRACK</h3>
+          <p>STATUS : UNRELEASED</p>
+        </div>
       </div>
-
-      <div class="music-note">
-        <p>NO TRACK LOADED.</p>
-        <span>WAITING FOR AUDIO DATA...</span>
-      </div>
-
     </section>
 
-    <!-- 04 / LIQUIDA -->
-    <section class="section creature-section" id="liquida">
+    <!-- LIQUIDA -->
+    <section id="liquida" class="section creature-section">
+      <p class="section-number">04 / CREATURE DATABASE</p>
 
-      <p class="section-number">04 / ENTITY_001</p>
-      <h2 data-text="LIQUIDA">LIQUIDA</h2>
+      <h2 class="glitch" data-text="LIQUIDA">LIQUIDA</h2>
 
-      <div class="creature-layout">
-
+      <div class="creature-card glitch-box">
         <div class="creature-image">
           <img
             src="0C38E629-C8B4-4A38-9C98-2201BB283555.png"
-            alt="Créature Liquida"
+            alt="Liquida"
           >
         </div>
 
         <div class="creature-info">
-
-          <span class="status">ENTITY DETECTED</span>
-
-          <h3>BLACK LIQUID</h3>
-
-          <p>
-            Liquida est une créature arachnéenne constituée
-            d'un liquide noir brillant.
-          </p>
-
-          <p>
-            Autrefois faite d'eau, elle a changé de forme.
-            Elle est la sœur de Vitra.
-          </p>
-
-          <p>
-            Son histoire est liée à un événement qui a
-            profondément transformé leur relation.
-          </p>
-
-          <div class="data">
-            <span>TYPE : ARACHNÉENNE</span>
-            <span>MATIÈRE : LIQUIDE NOIR</span>
-            <span>ID : 001</span>
-          </div>
-
+          <h3>LIQUIDA</h3>
+          <p>TYPE : BLACK LIQUID</p>
+          <p>FORM : SPIDER</p>
+          <p>DATABASE : ACTIVE</p>
         </div>
       </div>
-
     </section>
 
-    <!-- 05 / VITRA -->
-    <section class="section creature-section" id="vitra">
+    <!-- VITRA -->
+    <section id="vitra" class="section creature-section">
+      <p class="section-number">05 / CREATURE DATABASE</p>
 
-      <p class="section-number">05 / ENTITY_002</p>
-      <h2 data-text="VITRA">VITRA</h2>
+      <h2 class="glitch" data-text="VITRA">VITRA</h2>
 
-      <div class="creature-layout reverse">
-
+      <div class="creature-card glitch-box">
         <div class="creature-image">
           <img
             src="DE0E0CA3-0B74-4ED8-8F0E-F4BC50F28917.png"
-            alt="Créature Vitra"
+            alt="Vitra"
           >
         </div>
 
         <div class="creature-info">
-
-          <span class="status">ENTITY DETECTED</span>
-
-          <h3>GLASS FRAGMENTS</h3>
-
-          <p>
-            Vitra est une créature arachnéenne composée
-            de fragments de verre.
-          </p>
-
-          <p>
-            Autrefois faite d'eau, elle est devenue de verre
-            à la suite d'un incendie.
-          </p>
-
-          <p>
-            Elle peut séparer ses fragments et se reconstruire
-            sous différentes formes.
-          </p>
-
-          <div class="data">
-            <span>TYPE : ARACHNÉENNE</span>
-            <span>MATIÈRE : VERRE</span>
-            <span>ID : 002</span>
-          </div>
-
+          <h3>VITRA</h3>
+          <p>TYPE : GLASS</p>
+          <p>FORM : SPIDER</p>
+          <p>DATABASE : ACTIVE</p>
         </div>
       </div>
-
     </section>
 
-    <!-- 06 / ARCHIVES -->
-    <section class="section" id="archives">
+    <!-- ARCHIVES -->
+    <section id="archives" class="section">
+      <p class="section-number">06 / ARCHIVES</p>
 
-      <p class="section-number">06 / DATABASE</p>
-      <h2 data-text="ARCHIVES">ARCHIVES</h2>
-
-      <p class="intro">
-        Une base de données consacrée aux créations,
-        aux personnages et aux projets de cet univers.
-      </p>
+      <h2 class="glitch" data-text="ARCHIVES">ARCHIVES</h2>
 
       <div class="archive-grid">
+        <div class="archive-card glitch-box">
+          <h3>VISUALS</h3>
+          <p>IMAGE DATABASE / UNKNOWN</p>
+        </div>
 
-        <article class="archive-card">
-          <span>FILE_001</span>
-          <h3>ENTITÉS</h3>
-          <p>Les différentes créatures de cet univers.</p>
-        </article>
+        <div class="archive-card glitch-box">
+          <h3>CREATIONS</h3>
+          <p>ART DATABASE / UNKNOWN</p>
+        </div>
 
-        <article class="archive-card">
-          <span>FILE_002</span>
-          <h3>CRÉATIONS</h3>
-          <p>Les créations artistiques et visuelles.</p>
-        </article>
-
-        <article class="archive-card">
-          <span>FILE_003</span>
-          <h3>PROJETS</h3>
-          <p>Albums, musique et expérimentations.</p>
-        </article>
-
-        <article class="archive-card">
-          <span>FILE_004</span>
-          <h3>UNKNOWN</h3>
-          <p>Informations encore non classées.</p>
-        </article>
-
-        <article class="archive-card">
-          <span>FILE_005</span>
-          <h3>UNIVERS</h3>
-          <p>Les informations liées au monde imaginaire.</p>
-        </article>
-
-        <article class="archive-card">
-          <span>FILE_006</span>
-          <h3>FRAGMENTS</h3>
-          <p>Des éléments et des traces de créations.</p>
-        </article>
-
+        <div class="archive-card glitch-box">
+          <h3>EXPERIMENTS</h3>
+          <p>DATA CORRUPTED</p>
+        </div>
       </div>
-
     </section>
 
-    <!-- 07 / CONTACT -->
-    <section class="section" id="contact">
-
+    <!-- CONTACT -->
+    <section id="contact" class="section">
       <p class="section-number">07 / TRANSMISSION</p>
-      <h2 data-text="CONTACT">CONTACT</h2>
 
-      <p class="intro">
-        Une idée, une collaboration ou un message ?
-        Utilise le formulaire pour préparer un email.
-      </p>
+      <h2 class="glitch" data-text="CONTACT">CONTACT</h2>
 
-      <form id="contactForm">
+      <div class="contact-box glitch-box">
+        <p>ESTABLISH CONNECTION</p>
 
-        <label for="name">NOM / PSEUDO</label>
-        <input
-          type="text"
-          id="name"
-          placeholder="Ton pseudo"
-          required
-        >
+        <form id="contactForm">
+          <input
+            type="text"
+            id="contactName"
+            placeholder="PSEUDO"
+            required
+          >
 
-        <label for="subject">SUJET</label>
-        <input
-          type="text"
-          id="subject"
-          placeholder="Sujet du message"
-          required
-        >
+          <input
+            type="email"
+            id="contactEmail"
+            placeholder="EMAIL"
+            required
+          >
 
-        <label for="message">MESSAGE</label>
-        <textarea
-          id="message"
-          placeholder="Écris ton message..."
-          rows="6"
-          required
-        ></textarea>
+          <textarea
+            id="contactMessage"
+            placeholder="MESSAGE..."
+            required
+          ></textarea>
 
-        <button type="submit" class="main-button">
-          PRÉPARER LE MESSAGE →
-        </button>
+          <button type="submit">TRANSMIT DATA</button>
+        </form>
 
-        <p id="formMessage" class="form-message"></p>
-
-      </form>
-
+        <p id="formStatus"></p>
+      </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
+  <!-- SYSTEM FOOTER -->
   <footer class="footer">
-    <p>FALLENZZ ANGELZZ®</p>
-    <span>AN EXPERIMENTAL DIGITAL UNIVERSE</span>
-    <span>© 2026 / ALL SIGNALS RESERVED</span>
-    <span>END OF TRANSMISSION_</span>
+    <p class="glitch-text">FALLENZZ ANGELZZ®</p>
+    <p>END OF TRANSMISSION</p>
+    <p class="system-code">SYSTEM STATUS : UNSTABLE</p>
   </footer>
 
-  <div class="glitch-line"></div>
+  <!-- RANDOM CORRUPTION ELEMENTS -->
+  <div id="glitchContainer"></div>
 
   <script src="script.js"></script>
 
 </body>
-</html> 
+</html>
+
