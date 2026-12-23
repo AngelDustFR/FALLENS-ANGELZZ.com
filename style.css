@@ -1,13 +1,412 @@
 
-/* ==================================
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+/* =========================================
+   FALLENZZ ANGELZZ®
+   DIGITAL CORRUPTION SYSTEM
+========================================= */
+
+:root {
+  --black: #050505;
+  --white: #f4f4f4;
+  --grey: #777;
+  --dark-grey: #151515;
+  --line: #292929;
+  --glow: rgba(255,255,255,.4);
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+html {
+  background: var(--black);
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Space Mono', monospace;
+  overflow-x: hidden;
+  animation: body-corruption 9s infinite;
+}
+
+::selection {
+  color: black;
+  background: white;
+}
+
+/* =========================================
+   DIGITAL NOISE
+========================================= */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: .12;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(255,255,255,.13) 4px
+  );
+  animation: scanlines .15s linear infinite;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+  opacity: .04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: noise-shift .12s steps(2) infinite;
+}
+
+@keyframes scanlines {
+  from { transform: translateY(0); }
+  to { transform: translateY(5px); }
+}
+
+@keyframes noise-shift {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(2px,-2px); }
+  50% { transform: translate(-2px,2px); }
+  75% { transform: translate(1px,1px); }
+  100% { transform: translate(0,0); }
+}
+
+@keyframes body-corruption {
+  0%, 96%, 100% { transform: translateX(0); }
+  97% { transform: translateX(1px); }
+  98% { transform: translateX(-1px); }
+}
+
+/* =========================================
+   GENERAL
+========================================= */
+
+a {
+  transition: .25s ease;
+}
+
+button {
+  font-family: inherit;
+}
+
+.site {
+  position: relative;
+  min-height: 100vh;
+}
+
+.site::before {
+  content: "SYSTEM_CORRUPTED // 404 // FALLEN_OS";
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  z-index: 101;
+  color: #777;
+  font-size: 8px;
+  letter-spacing: 2px;
+  opacity: .35;
+  pointer-events: none;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(5,5,5,.95);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #333;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  animation: header-flicker 8s infinite;
+}
+
+@keyframes header-flicker {
+  0%, 94%, 100% { border-color: #333; }
+  95% { border-color: white; }
+  96% { border-color: #555; }
+}
+
+.brand {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 13px;
+  position: relative;
+}
+
+.brand:hover {
+  text-shadow: 3px 0 white, -3px 0 #777;
+  animation: violent-text .12s infinite;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+}
+
+nav a {
+  color: #777;
+  text-decoration: none;
+  font-size: 9px;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: white;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: white;
+  text-shadow: 0 0 10px white;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+#menuToggle {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 1px solid #555;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 45px 15px;
+  border-bottom: 1px solid #222;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "NO SIGNAL";
+  position: absolute;
+  font-size: clamp(60px, 17vw, 180px);
+  font-weight: bold;
+  color: white;
+  opacity: .025;
+  white-space: nowrap;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: white;
+  opacity: 0;
+  top: 25%;
+  animation: horizontal-glitch 5s infinite;
+}
+
+@keyframes horizontal-glitch {
+  0%, 85%, 100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  88% {
+    transform: translateX(100%);
+    opacity: .6;
+  }
+}
+
+.eyebrow {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 5px;
+  animation: eyebrow-flicker 4s infinite;
+}
+
+@keyframes eyebrow-flicker {
+  0%, 90%, 100% { opacity: 1; }
+  92% { opacity: .2; }
+  94% { opacity: .8; }
+}
+
+h1 {
+  font-size: clamp(32px, 8vw, 85px);
+  letter-spacing: -4px;
+  position: relative;
+}
+
+.glitch {
+  position: relative;
+  animation: title-glitch 5s infinite;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glitch::before {
+  color: #aaa;
+  clip-path: inset(10% 0 75% 0);
+  animation: glitch-top 2.7s infinite steps(1);
+}
+
+.glitch::after {
+  color: #666;
+  clip-path: inset(60% 0 10% 0);
+  animation: glitch-bottom 3.2s infinite steps(1);
+}
+
+@keyframes title-glitch {
+  0%, 90%, 100% { transform: translateX(0); }
+  92% { transform: translateX(4px) skewX(3deg); }
+  94% { transform: translateX(-4px); }
+}
+
+@keyframes glitch-top {
+  0%, 90%, 100% { transform: translate(0); }
+  92% { transform: translate(9px,-3px); }
+  95% { transform: translate(-5px,2px); }
+}
+
+@keyframes glitch-bottom {
+  0%, 88%, 100% { transform: translate(0); }
+  90% { transform: translate(-8px,2px); }
+  93% { transform: translate(5px,-3px); }
+}
+
+.hero > p:not(.eyebrow) {
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.main-button {
+  background: white;
+  color: black;
+  padding: 15px 25px;
+  text-decoration: none;
+  border: 1px solid white;
+  font-size: 10px;
+  margin-top: 20px;
+  letter-spacing: 2px;
+  transition: .2s;
+}
+
+.main-button:hover {
+  background: black;
+  color: white;
+  box-shadow: 0 0 20px white;
+  animation: violent-text .12s infinite;
+}
+
+.hero-bottom {
+  margin-top: 75px;
+  color: #555;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.section {
+  padding: 90px 8%;
+  border-bottom: 1px solid #252525;
+  scroll-margin-top: 80px;
+  position: relative;
+}
+
+.section::before {
+  content: "////";
+  position: absolute;
+  top: 20px;
+  right: 8%;
+  color: #444;
+  font-size: 10px;
+  letter-spacing: 8px;
+  animation: symbol-flicker 3s infinite;
+}
+
+@keyframes symbol-flicker {
+  0%, 90%, 100% { opacity: .4; }
+  92% { opacity: 1; }
+  94% { opacity: .1; }
+}
+
+.section h2 {
+  font-size: clamp(28px, 5vw, 48px);
+  letter-spacing: 5px;
+  position: relative;
+  display: inline-block;
+}
+
+.section h2:hover {
+  animation: violent-text .12s infinite;
+  text-shadow: 4px 0 white, -4px 0 #555;
+}
+
+.section h3 {
+  letter-spacing: 2px;
+}
+
+@keyframes violent-text {
+  0% { transform: translate(0); }
+  20% { transform: translate(-5px,2px) skewX(5deg); }
+  40% { transform: translate(5px,-2px) skewX(-5deg); }
+  60% { transform: translate(-3px,0); }
+  80% { transform: translate(4px,2px); }
+  100% { transform: translate(0); }
+}
+
+/* =========================================
    LIQUIDA & VITRA
-   FULL IMAGE DISPLAY SYSTEM
-================================== */
+   ORIGINAL IMAGE PROPORTIONS
+========================================= */
 
 .creature-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 45px;
+  gap: 40px;
   align-items: center;
   width: 100%;
 }
@@ -17,40 +416,473 @@
   width: 100%;
   height: auto;
   max-height: none;
+  aspect-ratio: auto;
   object-fit: contain;
   object-position: center;
-  background: #050505;
   border: 1px solid #444;
+  border-radius: 0;
   padding: 10px;
+  background: #050505;
   filter: grayscale(1) contrast(1.2);
-  transition: filter .4s ease, transform .4s ease;
+  transition: filter .3s ease, transform .3s ease;
 }
-
-/* GLITCH AU SURVOL */
 
 .creature-layout img:hover {
-  filter: grayscale(1) contrast(1.6) brightness(1.2);
+  filter: grayscale(1) contrast(1.7) brightness(1.2);
   transform: scale(1.015);
   box-shadow: 0 0 25px rgba(255,255,255,.2);
+  animation: image-break .15s steps(2) infinite;
 }
 
-/* TEXTE */
+@keyframes image-break {
+  0% { transform: translate(0); }
+  25% { transform: translate(5px,-2px); }
+  50% { transform: translate(-5px,2px); }
+  75% { transform: translate(3px,0); }
+  100% { transform: translate(0); }
+}
 
-.creature-layout p {
+.creature-layout p,
+.about p {
   color: #aaa;
-  font-size: 12px;
   line-height: 2;
+  font-size: 12px;
 }
 
 .creature-layout h3 {
   color: white;
-  letter-spacing: 3px;
   font-size: 23px;
+  letter-spacing: 3px;
 }
 
-/* MOBILE */
+.classified {
+  color: white !important;
+  font-size: 10px !important;
+  letter-spacing: 2px;
+  animation: classified-blink 3s infinite;
+}
 
-@media (max-width: 750px) {
+@keyframes classified-blink {
+  0%, 90%, 100% { opacity: 1; }
+  92% { opacity: .3; }
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.reveal {
+  border: 1px solid #777;
+  color: white;
+  background: transparent;
+  padding: 13px 18px;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.reveal:hover {
+  background: white;
+  color: black;
+  box-shadow: 0 0 18px white;
+  animation: violent-text .12s infinite;
+}
+
+.hidden {
+  display: none;
+}
+
+/* =========================================
+   MUSIC
+========================================= */
+
+.music-card {
+  background: linear-gradient(135deg,#151515,#080808);
+  border: 1px solid #444;
+  padding: 30px;
+  margin-top: 25px;
+  position: relative;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.music-card::after {
+  content: "AUDIO ERROR";
+  position: absolute;
+  right: 15px;
+  bottom: 12px;
+  font-size: 9px;
+  color: #444;
+  letter-spacing: 3px;
+}
+
+.music-card h3 {
+  font-size: clamp(20px,4vw,35px);
+}
+
+.music-card span {
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.music-card:hover {
+  border-color: white;
+  box-shadow: 0 0 25px rgba(255,255,255,.15);
+  animation: violent-text .12s infinite;
+}
+
+.small {
+  color: #666;
+  font-size: 10px;
+}
+
+/* =========================================
+   ARCHIVES
+========================================= */
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+  gap: 18px;
+}
+
+.archive-card {
+  min-height: 145px;
+  font-size: 13px;
+  background: #101010;
+  border: 1px solid #333;
+  padding: 25px;
+  margin-top: 20px;
+  position: relative;
+  transition: .3s;
+  overflow: hidden;
+}
+
+.archive-card::before {
+  content: "FILE_???";
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  color: #444;
+  font-size: 8px;
+}
+
+.archive-card:hover {
+  transform: translateY(-5px);
+  border-color: white;
+  box-shadow: 0 0 20px rgba(255,255,255,.15);
+  animation: violent-text .12s infinite;
+}
+
+.archive-card span {
+  display: block;
+  color: #777;
+  margin-top: 25px;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* =========================================
+   FORMS
+========================================= */
+
+.site-form {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.site-form label {
+  font-size: 10px;
+  color: #aaa;
+  letter-spacing: 2px;
+}
+
+.site-form input,
+.site-form textarea,
+.site-form select {
+  background: #101010;
+  border: 1px solid #444;
+  color: white;
+  padding: 15px;
+  font: inherit;
+  font-size: 11px;
+  width: 100%;
+  border-radius: 0;
+  outline: none;
+  transition: .3s;
+}
+
+.site-form input:focus,
+.site-form textarea:focus,
+.site-form select:focus {
+  border-color: white;
+  box-shadow: 0 0 12px rgba(255,255,255,.15);
+}
+
+.site-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.site-form button {
+  background: white;
+  color: black;
+  padding: 15px;
+  border: 1px solid white;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.site-form button:hover {
+  background: black;
+  color: white;
+  box-shadow: 0 0 20px white;
+}
+
+.form-result {
+  color: #aaa;
+  font-size: 11px;
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.signature {
+  font-style: italic;
+  font-size: 42px !important;
+  color: white !important;
+  margin-top: 55px;
+  letter-spacing: 5px;
+  animation: signature-glitch 4s infinite;
+}
+
+@keyframes signature-glitch {
+  0%, 90%, 100% { text-shadow: none; }
+  92% { text-shadow: 4px 0 white, -4px 0 #555; }
+  94% { text-shadow: -3px 0 white, 3px 0 #777; }
+}
+
+/* =========================================
+   TERMINAL
+========================================= */
+
+.terminal {
+  border: 1px solid #555;
+  background: #030303;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(255,255,255,.04);
+}
+
+.terminal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 4px,
+    rgba(255,255,255,.035) 5px
+  );
+  z-index: 1;
+}
+
+.terminal-head {
+  background: #171717;
+  padding: 14px;
+  color: #aaa;
+  font-size: 10px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #444;
+  letter-spacing: 2px;
+}
+
+#screen {
+  height: 260px;
+  overflow-y: auto;
+  padding: 20px;
+  color: #ccc;
+  font-size: 11px;
+  line-height: 2;
+  white-space: pre-wrap;
+}
+
+#screen .secret {
+  color: white;
+  text-shadow: 0 0 10px white;
+  animation: classified-blink 2s infinite;
+}
+
+#terminal-form {
+  border-top: 1px solid #333;
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  flex-wrap: wrap;
+  font-size: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+#terminal-form label {
+  color: #aaa;
+}
+
+#command {
+  flex: 1;
+  min-width: 100px;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: white;
+  font: inherit;
+}
+
+#terminal-form button {
+  background: white;
+  color: black;
+  border: 0;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+
+#terminal-form button:hover {
+  background: #aaa;
+}
+
+/* =========================================
+   CORRUPTION LINES
+========================================= */
+
+.section::after,
+.music-card::before,
+.archive-card::after {
+  content: "";
+  position: absolute;
+  left: -100%;
+  width: 200%;
+  height: 2px;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  animation: corruption-line 5s steps(1) infinite;
+}
+
+@keyframes corruption-line {
+  0%, 88%, 100% {
+    top: 20%;
+    left: -100%;
+    opacity: 0;
+  }
+  89% {
+    top: 35%;
+    left: 0;
+    opacity: .5;
+  }
+  90% {
+    top: 65%;
+    left: -30%;
+    opacity: .2;
+  }
+  91% {
+    top: 80%;
+    left: 20%;
+    opacity: .5;
+  }
+  92% {
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   SIGNAL ERROR
+========================================= */
+
+.site::after {
+  content: "SIGNAL LOST // ERROR // 000";
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: black;
+  font-size: clamp(12px, 3vw, 25px);
+  letter-spacing: 5px;
+  opacity: 0;
+  pointer-events: none;
+  animation: signal-crash 12s steps(1) infinite;
+}
+
+@keyframes signal-crash {
+  0%, 94%, 100% { opacity: 0; }
+  95% { opacity: .65; }
+  96% { opacity: 0; }
+  97% { opacity: .25; }
+  98% { opacity: 0; }
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  padding: 45px 20px;
+  text-align: center;
+  font-size: 10px;
+  color: #666;
+  line-height: 2.5;
+  letter-spacing: 3px;
+  position: relative;
+}
+
+footer::before {
+  content: "END OF TRANSMISSION";
+  display: block;
+  color: #444;
+  font-size: 8px;
+  letter-spacing: 5px;
+  margin-bottom: 15px;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width: 750px) {
+
+  #menuToggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 18px;
+    padding: 15px 0;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
   .creature-layout {
     grid-template-columns: 1fr;
     gap: 25px;
@@ -60,8 +892,42 @@
     width: 100%;
     height: auto;
     max-height: none;
+    aspect-ratio: auto;
     object-fit: contain;
-    padding: 6px;
+  }
+
+  .section {
+    padding: 65px 6%;
+  }
+
+  .hero {
+    min-height: 80vh;
+  }
+
+  .hero-bottom {
+    margin-top: 50px;
+    line-height: 2;
+  }
+
+  .section h2 {
+    letter-spacing: 3px;
+  }
+
+  .header {
+    padding: 15px 5%;
   }
 }
 
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
