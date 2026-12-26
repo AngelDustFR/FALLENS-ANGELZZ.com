@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FALLENZZ ANGELZZ | BEATMAKER</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg:#07070a;
+  --panel:#111117;
+  --line:#292936;
+  --white:#f4f4f7;
+  --grey:#92929e;
+  --purple:#a879ff;
+  --blue:#6c8cff;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  padding:20px;
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Space Mono',monospace;
+}
+
+header {
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  padding-bottom:18px;
+}
+
+.logo {
+  font-family:'Orbitron',sans-serif;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+a { color:var(--purple); text-decoration:none; }
+
+main {
+  max-width:1100px;
+  margin:30px auto;
+}
+
+h1,h2,h3 {
+  font-family:'Orbitron',sans-serif;
+}
+
+h1 {
+  font-size:clamp(25px,5vw,42px);
+  letter-spacing:3px;
+  margin-bottom:8px;
+}
+
+.subtitle { color:var(--grey); font-size:12px; }
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:20px;
+  margin:18px 0;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.stat {
+  background:#09090e;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:8px;
+}
+
+.stat small {
+  color:var(--grey);
+  display:block;
+  font-size:10px;
+  margin-bottom:8px;
+}
+
+.stat strong {
+  font-family:'Orbitron',sans-serif;
+  font-size:20px;
+}
+
+.progress {
+  height:8px;
+  background:#292936;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:15px;
+}
+
+.progress div {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--purple),var(--blue));
+  transition:width .2s;
+}
+
+button,input {
+  font-family:'Space Mono',monospace;
+}
+
+button {
+  background:#191923;
+  border:1px solid #39394a;
+  color:white;
+  padding:12px 16px;
+  border-radius:7px;
+  cursor:pointer;
+  transition:.15s;
+}
+
+button:hover {
+  border-color:var(--purple);
+  background:#242033;
+}
+
+button.active {
+  background:var(--purple);
+  color:#09090e;
+  border-color:var(--purple);
+  font-weight:bold;
+}
+
+button:disabled {
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+.controls {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+input[type="number"] {
+  width:75px;
+  padding:10px;
+  background:#09090e;
+  border:1px solid var(--line);
+  color:white;
+  border-radius:6px;
+}
+
+.modes {
+  display:flex;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.mode { flex:1; }
+
+.pad-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.pad {
+  min-height:105px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  background:#171722;
+  border:1px solid #373747;
+  border-radius:10px;
+  font-family:'Orbitron',sans-serif;
+  font-size:12px;
+}
+
+.pad span {
+  color:var(--grey);
+  font-size:9px;
+}
+
+.pad:active,.pad.hit {
+  background:#45316b;
+  border-color:var(--purple);
+  transform:scale(.97);
+}
+
+.sequencer {
+  overflow-x:auto;
+}
+
+.sequence-row {
+  display:grid;
+  grid-template-columns:105px repeat(16,minmax(27px,1fr));
+  gap:5px;
+  align-items:center;
+  min-width:600px;
+  margin:10px 0;
+}
+
+.track-name {
+  font-size:10px;
+  font-weight:bold;
+}
+
+.step {
+  padding:0;
+  height:30px;
+  min-width:0;
+  border-radius:4px;
+  background:#22222d;
+  border:1px solid #393946;
+}
+
+.step.on {
+  background:var(--purple);
+  border-color:var(--purple);
+}
+
+.step.playing {
+  outline:2px solid white;
+}
+
+.step:nth-child(4n + 2) {
+  margin-left:2px;
+}
+
+.unlock-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:10px;
+}
+
+.unlock {
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  font-size:11px;
+  color:var(--grey);
+}
+
+.unlock.unlocked {
+  color:white;
+  border-color:#7255a8;
+}
+
+.locked { opacity:.45; }
+
+.notice {
+  color:var(--grey);
+  font-size:11px;
+  line-height:1.7;
+}
+
+.hidden { display:none !important; }
+
+@media(max-width:600px) {
+  body { padding:12px; }
+  .stats { grid-template-columns:1fr 1fr; }
+  .pad-grid { grid-template-columns:repeat(2,1fr); }
+  .panel { padding:14px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FALLENZZ ANGELZZ®</div>
+  <a href="../index.html">← RETOUR AU SITE</a>
+</header>
+
+<main>
+  <h1>BEATMAKER</h1>
+  <p class="subtitle">CREATE YOUR OWN SOUND. BUILD YOUR OWN WORLD.</p>
+
+  <section class="panel">
+    <div class="stats">
+      <div class="stat">
+        <small>NIVEAU</small>
+        <strong id="level">1</strong>
+      </div>
+      <div class="stat">
+        <small>RANG</small>
+        <strong id="rank">BEAT</strong>
+      </div>
+      <div class="stat">
+        <small>XP</small>
+        <strong id="xp">0</strong>
+      </div>
+    </div>
+
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="notice" id="progressText">0 / 100 XP pour le prochain niveau</p>
+  </section>
+
+  <section class="panel">
+    <h2>STUDIO</h2>
+
+    <div class="controls">
+      <label for="bpm">BPM</label>
+      <input id="bpm" type="number" min="60" max="200" value="120">
+      <button id="play">▶ PLAY</button>
+      <button id="stop">■ STOP</button>
+      <button id="save">SAVE BEAT</button>
+      <button id="clear">CLEAR</button>
+    </div>
+
+    <p class="notice">Choisis ton tempo, crée ton rythme et lance la lecture.</p>
+  </section>
+
+  <section class="panel">
+    <div class="modes">
+      <button class="mode active" id="drumMode">DRUMPAD</button>
+      <button class="mode" id="seqMode">SEQUENCER</button>
+    </div>
+
+    <div id="drumpad">
+      <h2>DRUMPAD</h2>
+      <p class="notice">Appuie sur les pads pour jouer les sons en direct.</p>
+      <div class="pad-grid" id="pads"></div>
+    </div>
+
+    <div id="sequencer" class="hidden">
+      <h2>SEQUENCER</h2>
+      <p class="notice">Active les cases pour construire ton rythme sur 16 temps.</p>
+      <div class="sequencer" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>DÉBLOCAGES</h2>
+    <div class="unlock-list" id="unlocks"></div>
+  </section>
+
+  <section class="panel">
+    <h2>PROGRESSION</h2>
+    <p class="notice">
+      Chaque boucle complète avec au moins un son actif rapporte 20 XP.
+      Continue à créer pour débloquer de nouveaux outils.
+    </p>
+  </section>
+</main>
+
+<script>
+const tracks = [
+  {name:"BASS", level:1, type:"bass"},
+  {name:"KICK", level:2, type:"kick"},
+  {name:"SNARE / CLAP", level:3, type:"snare"},
+  {name:"HI-HATS", level:4, type:"hat"},
+  {name:"MELODIES / SYNTHÉS", level:5, type:"melody"},
+  {name:"808", level:6, type:"808"},
+  {name:"EFFETS / GLITCHS", level:7, type:"glitch"}
+];
+
+const rewards = [
+  "Bass",
+  "Kick",
+  "Snare et clap",
+  "Hi-hats",
+  "Mélodies et synthés",
+  "808",
+  "Effets et glitchs",
+  "Plusieurs pistes",
+  "Enregistrement vocal",
+  "Export WAV / MP3",
+  "Beatmaker IA"
+];
+
+const ranks = [
+  "BEAT",
+  "MAKER",
+  "GOOD",
+  "BASS",
+  "INSTRUMENTS",
+  "INSTRU",
+  "42 BEAT",
+  "FIRE",
+  "BEATMAKER",
+  "BESTMAKER",
+  "MAX"
+];
+
+let xp = Number(localStorage.getItem("bm_xp")) || 0;
+let pattern = {};
+let audio = null;
+let timer = null;
+let currentStep = 0;
+let isPlaying = false;
+let lastAwardedCycle = -1;
+let cycleCount = 0;
+
+try {
+  pattern = JSON.parse(localStorage.getItem("bm_pattern") || "{}");
+} catch(e) {
+  pattern = {};
+}
+
+tracks.forEach(track => {
+  if (!Array.isArray(pattern[track.type]) || pattern[track.type].length !== 16) {
+    pattern[track.type] = Array(16).fill(false);
+  }
+});
+
+const $ = id => document.getElementById(id);
+
+function getLevel() {
+  return Math.min(11, Math.floor(xp / 100) + 1);
+}
+
+function saveXP() {
+  localStorage.setItem("bm_xp", xp);
+}
+
+function updateStats() {
+  const level = getLevel();
+  const currentXP = xp % 100;
+
+  $("level").textContent = level;
+  $("rank").textContent = ranks[level - 1];
+  $("xp").textContent = xp;
+
+  $("progressBar").style.width = level === 11 ? "100%" : currentXP + "%";
+  $("progressText").textContent = level === 11
+    ? "NIVEAU MAXIMUM ATTEINT"
+    : currentXP + " / 100 XP pour le prochain niveau";
+
+  renderUnlocks();
+  renderPads();
+  renderGrid();
+}
+
+function renderUnlocks() {
+  $("unlocks").innerHTML = rewards.map((reward, i) => {
+    const unlocked = getLevel() >= i + 1;
+    return `
+      <div class="unlock ${unlocked ? "unlocked" : "locked"}">
+        ${unlocked ? "✓" : "🔒"} NIVEAU ${i + 1}<br>
+        <strong>${reward}</strong>
+        ${i >= 7 ? "<br><small>Bientôt disponible</small>" : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+function getUnlockedTracks() {
+  return tracks.filter(track => getLevel() >= track.level);
+}
+
+function renderPads() {
+  $("pads").innerHTML = tracks.map(track => {
+    const unlocked = getLevel() >= track.level;
+    return `
+      <button class="pad" ${unlocked ? "" : "disabled"}
+        data-sound="${track.type}">
+        ${unlocked ? track.name : "🔒 LOCKED"}
+        <span>${unlocked ? "LEVEL " + track.level : "LEVEL " + track.level}</span>
+      </button>
+    `;
+  }).join("");
+
+  document.querySelectorAll(".pad[data-sound]").forEach(button => {
+    button.addEventListener("click", () => {
+      const track = tracks.find(t => t.type === button.dataset.sound);
+      if (!track || getLevel() < track.level) return;
+
+      playSound(track.type);
+      button.classList.add("hit");
+      setTimeout(() => button.classList.remove("hit"), 120);
+    });
+  });
+}
+
+function renderGrid() {
+  const available = getUnlockedTracks();
+
+  $("grid").innerHTML = available.map(track => {
+    return `
+      <div class="sequence-row">
+        <div class="track-name">${track.name}</div>
+        ${pattern[track.type].map((on, i) => `
+          <button
+            class="step ${on ? "on" : ""}"
+            data-track="${track.type}"
+            data-step="${i}"
+            aria-label="${track.name}, temps ${i + 1}">
+          </button>
+        `).join("")}
+      </div>
+    `;
+  }).join("");
+
+  document.querySelectorAll(".step").forEach(button => {
+    button.addEventListener("click", () => {
+      const type = button.dataset.track;
+      const step = Number(button.dataset.step);
+      pattern[type][step] = !pattern[type][step];
+      button.classList.toggle("on", pattern[type][step]);
+      savePattern();
+    });
+  });
+}
+
+function savePattern() {
+  localStorage.setItem("bm_pattern", JSON.stringify(pattern));
+}
+
+function initAudio() {
+  if (!audio) {
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audio.state === "suspended") audio.resume();
+}
+
+function tone(frequency, duration, type = "sine", volume = 0.3) {
+  initAudio();
+
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+
+  oscillator.type = type;
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(volume, audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + duration);
+
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
+
+  oscillator.start();
+  oscillator.stop(audio.currentTime + duration);
+}
+
+function noise(duration, volume = 0.2) {
+  initAudio();
+
+  const buffer = audio.createBuffer(
+    1,
+    audio.sampleRate * duration,
+    audio.sampleRate
+  );
+
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < data.length; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+
+  const source = audio.createBufferSource();
+  const gain = audio.createGain();
+
+  source.buffer = buffer;
+  gain.gain.setValueAtTime(volume, audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + duration);
+
+  source.connect(gain);
+  gain.connect(audio.destination);
+  source.start();
+}
+
+function playSound(type) {
+  initAudio();
+
+  switch(type) {
+    case "bass":
+      tone(90, 0.3, "sawtooth", 0.35);
+      break;
+
+    case "kick":
+      tone(130, 0.18, "sine", 0.8);
+      break;
+
+    case "snare":
+      noise(0.16, 0.4);
+      tone(180, 0.1, "triangle", 0.2);
+      break;
+
+    case "hat":
+      noise(0.06, 0.17);
+      break;
+
+    case "melody":
+      tone(440, 0.3, "triangle", 0.2);
+      break;
+
+    case "808":
+      tone(55, 0.5, "sine", 0.7);
+      break;
+
+    case "glitch":
+      tone(700 + Math.random() * 900, 0.08, "square", 0.15);
+      break;
+  }
+}
+
+function getBPM() {
+  let bpm = Number($("bpm").value) || 120;
+  bpm = Math.max(60, Math.min(200, bpm));
+  $("bpm").value = bpm;
+  return bpm;
+}
+
+function updatePlayingStep() {
+  document.querySelectorAll(".step").forEach(button => {
+    button.classList.toggle(
+      "playing",
+      Number(button.dataset.step) === currentStep
+    );
+  });
+}
+
+function tick() {
+  const available = getUnlockedTracks();
+
+  available.forEach(track => {
+    if (pattern[track.type][currentStep]) {
+      playSound(track.type);
+    }
+  });
+
+  if (currentStep === 0) {
+    const hasSounds = available.some(track =>
+      pattern[track.type].some(Boolean)
+    );
+
+    if (hasSounds && lastAwardedCycle !== cycleCount) {
+      xp = Math.min(1100, xp + 20);
+      saveXP();
+      updateStats();
+      lastAwardedCycle = cycleCount;
+    }
+  }
+
+  updatePlayingStep();
+
+  currentStep++;
+
+  if (currentStep >= 16) {
+    currentStep = 0;
+    cycleCount++;
+  }
+}
+
+function start() {
+  if (isPlaying) return;
+
+  initAudio();
+  isPlaying = true;
+  currentStep = 0;
+  cycleCount = 0;
+  lastAwardedCycle = -1;
+
+  const interval = () => (60 / getBPM()) * 1000 / 4;
+
+  tick();
+  timer = setInterval(tick, interval());
+  $("play").classList.add("active");
+}
+
+function stop() {
+  isPlaying = false;
+  clearInterval(timer);
+  timer = null;
+
+  document.querySelectorAll(".step").forEach(button => {
+    button.classList.remove("playing");
+  });
+
+  $("play").classList.remove("active");
+}
+
+$("play").addEventListener("click", start);
+$("stop").addEventListener("click", stop);
+
+$("bpm").addEventListener("change", () => {
+  if (isPlaying) {
+    stop();
+    start();
+  }
+});
+
+$("save").addEventListener("click", () => {
+  savePattern();
+  alert("BEAT SAUVEGARDÉ !");
+});
+
+$("clear").addEventListener("click", () => {
+  if (!confirm("Effacer tous les sons du séquenceur ?")) return;
+
+  tracks.forEach(track => {
+    pattern[track.type] = Array(16).fill(false);
+  });
+
+  savePattern();
+  renderGrid();
+});
+
+$("drumMode").addEventListener("click", () => {
+  $("drumpad").classList.remove("hidden");
+  $("sequencer").classList.add("hidden");
+  $("drumMode").classList.add("active");
+  $("seqMode").classList.remove("active");
+});
+
+$("seqMode").addEventListener("click", () => {
+  $("sequencer").classList.remove("hidden");
+  $("drumpad").classList.add("hidden");
+  $("seqMode").classList.add("active");
+  $("drumMode").classList.remove("active");
+});
+
+updateStats();
+</script>
+
+</body>
+</html>
